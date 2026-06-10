@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizPWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#3f51b5" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://unpkg.com/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="app-bar">
+    <h1>QuizPWA</h1>
+    <nav>
+      <button class="tab-btn" data-tab="upload">Upload</button>
+      <button class="tab-btn" data-tab="review">Review</button>
+      <button class="tab-btn" data-tab="quiz">Quiz</button>
+      <button class="tab-btn" data-tab="scores">Highscores</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="upload" class="tab active">
+      <div class="card">
+        <h2>Upload</h2>
+        <p>Upload a photo (OCR), a PDF, or paste text to generate questions offline.</p>
+        <div class="uploader">
+          <div class="upload-block">
+            <label class="btn">📄 PDF
+              <input type="file" id="pdfInput" accept="application/pdf" hidden />
+            </label>
+            <span id="pdfName" class="file-name"></span>
+          </div>
+          <div class="upload-block">
+            <label class="btn">🖼️ Photo
+              <input type="file" id="imageInput" accept="image/*" hidden />
+            </label>
+            <span id="imgName" class="file-name"></span>
+          </div>
+        </div>
+        <textarea id="manualText" rows="8" placeholder="Paste or type text here…"></textarea>
+        <div class="actions">
+          <button id="extractBtn" class="btn primary">Extract/Use Text</button>
+          <button id="clearBtn" class="btn">Clear</button>
+        </div>
+        <div id="detectedLang" class="hint"></div>
+        <div id="extractedPreview" class="preview"></div>
+      </div>
+    </section>
+
+    <section id="review" class="tab">
+      <div class="card">
+        <h2>Review Questions</h2>
+        <div id="reviewList" class="review-list"></div>
+        <div class="actions">
+          <button id="confirmQuestions" class="btn primary">Confirm & Add to Quiz</button>
+          <button id="saveQuestions" class="btn">Save Locally</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="tab">
+      <div class="card">
+        <h2>Quiz</h2>
+        <div id="quizIntro" class="hint">Add questions from Review to start the quiz.</div>
+        <div id="quizContainer" class="quiz-container hidden">
+          <div class="progress">
+            <div id="progressBar" class="progress-bar" style="width:0%"></div>
+          </div>
+          <div id="questionText" class="question"></div>
+          <div id="choices" class="choices"></div>
+          <div class="actions">
+            <button id="nextBtn" class="btn primary" disabled>Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scores" class="tab">
+      <div class="card">
+        <h2>Highscores</h2>
+        <ul id="scoreList" class="score-list"></ul>
+        <div class="actions">
+          <button id="clearScores" class="btn">Clear Highscores</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Offline-ready PWA • Indigo/Purple theme • Client-side only</footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
