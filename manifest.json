@@ -1,0 +1,11 @@
+{
+  "name": "QuizPWA",
+  "short_name": "Quiz",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f7fb",
+  "theme_color": "#3f51b5",
+  "icons": [
+    {"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml"}
+  ]
+}
